@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GM24 Books — Thai Book Showcase
 
-## Getting Started
+เว็บไซต์แสดงหนังสือชุด **เอื้อมพระเกี้ยว ๑๘** และ **Zenith XXI** ในดีไซน์มินิมอลล้ำสมัย
 
-First, run the development server:
+## หนังสือ
+
+| หนังสือ | ธีม | เส้นทาง |
+|---------|------|---------|
+| รุจน์โรจน์รุ่งรวี | กรีก / นักคณิตศาสตร์กรีก | `/books/rujron-roj-rungrawee` |
+| ดุษฎีดวงดารา | ยุโรป / นักคณิตศาสตร์ยุโรป | `/books/dusadee-duangdara` |
+| Zenith XXI | อวกาศ ม่วง-น้ำเงิน | `/books/zenith-xxi` |
+
+## เริ่มต้น
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+เปิด [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## แก้ไขเนื้อหา
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+แก้ไขได้โดยไม่ต้องแตะ component:
 
-## Learn More
+| ไฟล์ | เนื้อหา |
+|------|---------|
+| `data/books.ts` | ชื่อหนังสือ, เรื่องย่อ, นักคณิตศาสตร์, แท็ก |
+| `data/team.ts` | คณะผู้จัดทำ |
+| `data/promotion.ts` | โปรโมชัน |
+| `data/contact.ts` | อีเมล, LINE, Instagram, ที่อยู่ |
 
-To learn more about Next.js, take a look at the following resources:
+### เปลี่ยนปกหนังสือ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+วางไฟล์รูปจริงที่ `public/covers/` แล้วอัปเดต `coverImage` ใน `data/books.ts`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+coverImage: "/covers/rujron-roj-rungrawee.jpg",
+```
 
-## Deploy on Vercel
+## โครงสร้างธีม
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **default** — หน้าแรกและหน้าทั่วไป (มืด, ไซแอน)
+- **greek** — รุจน์โรจน์รุ่งรวี (หินอ่อน, ทอง)
+- **european** — ดุษฎีดวงดารา (กระดาษ, แดงเวิร์กันได, ทองเหลือง)
+- **cosmic** — Zenith XXI (ม่วง, น้ำเงิน, ดาว)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ธีมเปลี่ยนอัตโนมัติเมื่อเข้าหน้ารายละเอียดหนังสือ หรือเมื่อ hover การ์ดบนหน้าแรก
+
+## Build
+
+```bash
+npm run build
+npm start
+```
+
+## เพิ่ม API สำหรับฟอร์มติดต่อ (อนาคต)
+
+ปัจจุบันฟอร์มใช้ `mailto:` — หากต้องการส่งอีเมลจากเซิร์ฟเวอร์ สร้าง `app/api/contact/route.ts` และอัปเดต `components/contact/ContactForm.tsx`

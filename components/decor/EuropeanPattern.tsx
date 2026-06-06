@@ -1,0 +1,87 @@
+export function EuropeanPattern() {
+  return (
+    <div
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.1]"
+      aria-hidden
+    >
+      <svg
+        className="absolute inset-0 h-full w-full"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <pattern
+            id="compass-rosette"
+            width="120"
+            height="120"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.5"
+              className="text-[var(--accent-secondary)]"
+            />
+            <line
+              x1="60"
+              y1="10"
+              x2="60"
+              y2="110"
+              stroke="currentColor"
+              strokeWidth="0.5"
+              className="text-[var(--accent)]"
+            />
+            <line
+              x1="10"
+              y1="60"
+              x2="110"
+              y2="60"
+              stroke="currentColor"
+              strokeWidth="0.5"
+              className="text-[var(--accent)]"
+            />
+            <line
+              x1="25"
+              y1="25"
+              x2="95"
+              y2="95"
+              stroke="currentColor"
+              strokeWidth="0.3"
+              className="text-[var(--accent-secondary)]"
+            />
+            <line
+              x1="95"
+              y1="25"
+              x2="25"
+              y2="95"
+              stroke="currentColor"
+              strokeWidth="0.3"
+              className="text-[var(--accent-secondary)]"
+            />
+          </pattern>
+          <pattern
+            id="manuscript-lines"
+            width="100"
+            height="24"
+            patternUnits="userSpaceOnUse"
+          >
+            <line
+              x1="0"
+              y1="20"
+              x2="100"
+              y2="20"
+              stroke="currentColor"
+              strokeWidth="0.3"
+              className="text-[var(--accent)]"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#compass-rosette)" />
+        <rect width="100%" height="100%" fill="url(#manuscript-lines)" />
+      </svg>
+      <div className="absolute inset-0 bg-gradient-to-tr from-[var(--bg)] via-transparent to-[var(--bg-secondary)]" />
+    </div>
+  );
+}
